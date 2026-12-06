@@ -1,0 +1,8 @@
+name: PMagSmokeSupport
+version: '1'
+main: world.potato.mapartguard.test.SmokeSupport
+api-version: '26.3'
+folia-supported: true
+commands:
+  pmagtest:
+    description: Inspect the isolated Folia smoke test fixture

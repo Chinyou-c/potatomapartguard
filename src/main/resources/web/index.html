@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>地图画审核 · PotatoMapArtGuard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="map-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>PotatoMapArtGuard</span>
+    </div>
+  </header>
+  <main class="page" id="review-page" hidden>
+    <div class="page-title">
+      <h1 id="page-heading">地图画审核</h1>
+      <div class="button-row">
+        <button id="open-archives" type="button" aria-pressed="false">存档管理</button>
+        <button id="refresh" type="button">刷新列表</button>
+        <button id="logout" type="button">退出登录</button>
+      </div>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <div class="workspace" id="reviews">
+      <section class="queue" aria-label="申请列表">
+        <div class="queue-heading">
+          <label for="filter">申请列表</label>
+          <select id="filter" aria-label="按审核状态筛选">
+            <option value="pending">待审核</option>
+            <option value="approved">已通过</option>
+            <option value="rejected">已拒绝</option>
+            <option value="unlocked">已解除封锁</option>
+            <option value="destroyed">已销毁</option>
+            <option value="">全部状态</option>
+          </select>
+        </div>
+        <div id="queue" class="queue-scroll" aria-busy="true">
+          <p class="placeholder">正在读取申请…</p>
+        </div>
+      </section>
+      <section id="detail" class="detail" aria-label="申请详情">
+        <p class="placeholder">选择一条申请查看详情。</p>
+      </section>
+    </div>
+    <section id="archives" class="archives" aria-label="地图画存档" hidden>
+      <div class="archive-heading">
+        <label for="map-filter">地图编号</label>
+        <input id="map-filter" type="number" min="0" max="2147483647" step="1" inputmode="numeric" placeholder="全部地图">
+        <button id="filter-archives" type="button">查询</button>
+      </div>
+      <div id="archive-rows" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-heading">
+    <div class="auth-content">
+      <h1 id="auth-heading">地图画审核</h1>
+      <p id="auth-description" role="status">正在连接审核后台…</p>
+      <form id="auth-form" hidden>
+        <label for="auth-user">用户名</label>
+        <input id="auth-user" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="32" required>
+        <label for="auth-password">密码</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        <p id="auth-error" role="alert" hidden></p>
+        <button id="auth-submit" class="primary" type="submit">登录</button>
+      </form>
+      <button id="auth-retry" type="button" hidden>重试</button>
+    </div>
+  </dialog>
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-heading">
+    <div class="dialog-heading">
+      <h2 id="image-heading">地图画原图</h2>
+      <div class="button-row">
+        <button type="button" id="image-scale" disabled>适应窗口</button>
+        <button type="button" id="image-close">关闭</button>
+      </div>
+    </div>
+    <div class="image-scroll" id="image-scroll"></div>
+  </dialog>
+  <dialog id="cancel-review-dialog" class="confirm-dialog" aria-labelledby="cancel-review-heading" aria-describedby="cancel-review-message">
+    <form method="dialog">
+      <h1 id="cancel-review-heading">撤销审核</h1>
+      <p id="cancel-review-message"></p>
+      <div class="button-row">
+        <button value="keep" autofocus>保留申请</button>
+        <button class="danger" value="revoke">确认撤销</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="unlock-dialog" class="confirm-dialog" aria-labelledby="unlock-heading" aria-describedby="unlock-message">
+    <form method="dialog">
+      <h2 id="unlock-heading">解除区域封锁</h2>
+      <p id="unlock-message"></p>
+      <div class="button-row">
+        <button value="cancel" autofocus>取消</button>
+        <button class="danger" value="unlock">解除封锁</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="destroy-dialog" class="confirm-dialog" aria-labelledby="destroy-heading" aria-describedby="destroy-message">
+    <form method="dialog">
+      <h2 id="destroy-heading">销毁地图画</h2>
+      <p id="destroy-message"></p>
+      <label for="destroy-code">输入 DESTROY 确认</label>
+      <input id="destroy-code" autocomplete="off" spellcheck="false">
+      <div class="button-row">
+        <button value="cancel" autofocus>取消</button>
+        <button id="destroy-confirm" class="danger" value="destroy" disabled>确认销毁</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

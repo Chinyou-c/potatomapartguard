@@ -1,0 +1,59 @@
+name: potatomapartguard-webui
+services:
+  backend-relay:
+    image: node:22-bookworm-slim
+    container_name: potatomapartguard-webui-backend
+    network_mode: host
+    user: '1000:1001'
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    command: ['node', '/app/backend-relay.cjs']
+    volumes:
+      - ./app/backend-relay.cjs:/app/backend-relay.cjs:ro
+      - ./relay:/relay
+    healthcheck:
+      test: ['CMD', 'node', '-e', "require('node:http').get({socketPath:'/relay/backend.sock', path:'/api/health'}, r => { r.resume(); if (r.statusCode !== 401) process.exitCode = 1 }).on('error', () => { process.exitCode = 1 })"]
+      interval: 4s
+      timeout: 3s
+      retries: 5
+  webui:
+    image: node:22-bookworm-slim
+    container_name: potatomapartguard-webui
+    ports:
+      - '${PMAG_PUBLIC_BIND:?Set the NAS address in .env}:8722:8722/tcp'
+    depends_on:
+      backend-relay:
+        condition: service_healthy
+    user: '1000:1001'
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    environment:
+      PMAG_WEB_BIND: '0.0.0.0'
+      PMAG_WEB_PORT: '8722'
+      PMAG_WEB_ORIGIN: ${PMAG_WEB_ORIGIN:?Set the browser origin in .env}
+      PMAG_DOCKER_SETUP: ${PMAG_DOCKER_SETUP:-false}
+      PMAG_BACKEND_SOCKET: /relay/backend.sock
+      PMAG_BACKEND_SECRET_FILE: /secrets/backend.secret
+      PMAG_WEB_ASSETS: /app/web
+      PMAG_WEB_DATA: /data
+    command: ['node', '/app/server.cjs']
+    volumes:
+      - ./app:/app:ro
+      - ./data:/data
+      - ./secrets:/secrets:ro
+      - ./relay:/relay:ro
+    healthcheck:
+      test: ['CMD', 'node', '-e', "require('node:http').get({hostname:'127.0.0.1', port:8722, path:'/auth/status', headers:{Host:new URL(process.env.PMAG_WEB_ORIGIN).host}}, r => { r.resume(); if (r.statusCode !== 200) process.exitCode = 1 }).on('error', () => { process.exitCode = 1 })"]
+      interval: 10s
+      timeout: 4s
+      retries: 3

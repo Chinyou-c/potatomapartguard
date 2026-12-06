@@ -1,0 +1,118 @@
+# Accepts a Bukkit world name or an exact dimension key such as worlds:art.
+map-art-world: art
+# Coordinates of the first pixel in a 128×128 border tile.
+# Vanilla maps use origins of -64 plus any multiple of 128.
+border:
+  origin-x: -64
+  origin-z: -64
+apply:
+  max-blocks: 4096
+  # 0 disables the per-player application limit.
+  max-per-player: 20
+  allow-overlap: false
+  auto-generate-maps: false
+copy:
+  max-count: 64
+  require-empty-maps: true
+archive:
+  enabled: true
+  max-bytes: 20000000
+  auto-restore-on-start: true
+destroy:
+  y-min: world-min
+  y-max: world-max
+  blocks-per-tick: 20000
+map-write-guard:
+  enabled: true
+  allow-create-in-approved: true
+  messages:
+    unsubmitted: "该地图画未提交审核！请在地图画的两个对角，依次输入 /pmag pos1、/pmag pos2 来提交审核！"
+    pending: "该地图画申请中！请耐心等待OP审核，如果长时间申请未通过请联系OP！"
+    rejected: "该地图画未通过审核！请联系OP处理！"
+    unauthorized: "该地图画已受保护，只有作者和信任玩家可以创建地图"
+    disabled: "当前只能由插件生成地图，请联系 OP。"
+protect-fire: true
+protect-buckets: true
+protect-entities: true
+protect-pistons: true
+trust:
+  max-per-player: 10
+gui:
+  title: 地图画中心
+  # Enable after installing the bundled CraftEngine resource pack.
+  textured: false
+  # Optional TrMenu menu ID for the world menu button.
+  trmenu-return-menu: ""
+  page-size: 45
+  material-own: FILLED_MAP
+  material-others: PLAYER_HEAD
+  material-help: WRITABLE_BOOK
+  instruction-books:
+    submit:
+      - "&7用 &e/pmag border &7配合 &eF3+G &7查看地图边界。"
+      - "&a绿色的一面是北面，也是地图画的正方向。"
+      - "&7按边界铺设，别画反、超出边界或少画。"
+      - "&7在地图画世界完成作品，站在一个角输入 &e/pmag pos1&7。"
+      - "&7到对角输入 &e/pmag pos2&7 提交审核。"
+      - "&7提交后区域立即受保护，请等待 OP 审核。"
+      - "&7禁止恶意占用区域或重复提交。未通过或有疑问请联系 OP。"
+    create:
+      - "&7审核通过后，在通过审核的区域内手持空地图右键拍图。"
+      - "&7手持已制作的地图，输入 &e/pmag protect&7 给地图署名。"
+    copy:
+      - "&7手持已受保护的原版地图，输入 &e/pmag copy&7。"
+      - "&7按聊天提示输入复制份数。"
+      - "&7制图台无法复制受保护地图。"
+    trust:
+      - "&7输入 &e/pmag trust <玩家ID>&7 添加信任。"
+      - "&7受信玩家可以在你的区域建造、破坏、拍图和复制地图。"
+    prohibited:
+      - "&c违法违规"
+      - "&c政治敏感"
+      - "&c色情低俗"
+      - "&c血腥暴力恐怖"
+      - "&c邪教迷信"
+      - "&c赌博"
+      - "&c毒品药物"
+      - "&c仇恨歧视"
+render:
+  mode: auto
+  max-live-chunks: 1024
+  max-image-size: 4096
+  thumbnail-size: 512
+  threads: 8
+web:
+  enabled: true
+  bind: 127.0.0.1
+  port: 8722
+  # Private credential used between the Docker frontend and this API.
+  token: ""
+  public-url: ""
+  legacy-query-auth: false
+qq:
+  webhook-url: ""
+  webhook-secret: ""
+  include-image-base64: false
+brand: PotatoMapArtGuard
+messages:
+  no-permission: "§c你没有权限。"
+  only-art-world: "§c地图画功能只能在地图画世界使用。"
+  protect-success: "§a地图画保护已启用：编号 #{id}"
+  copy-prompt: "请输入您想要复制的份数"
+  copy-no-maps: "您准备的空地图不足！请准备足量的空地图！"
+  pos1: "已记录第一个点，请前往第二个点输入 /pmag pos2"
+  submitted: "已提交审核，请等待管理员审核（申请编号 #{id}）"
+  approved: "你于 {time} 申请的地图画保护已通过"
+  rejected: "你的地图画审核未通过，请联系OP！"
+  destroyed: "你的地图画（申请 #{id}）已被销毁"
+  region-denied: "§c这片区域受地图画保护，只有作者可以修改。"
+lore:
+  original-tag: "§d受版权保护 · 原版"
+  copy-tag: "§d受版权保护 · 副本"
+  lines:
+    - "§7编号 #{mapId}"
+    - "{tag}"
+    - "§7作者: {author}"
+    - "§7创建时间: {time}"
+    - "§f未经授权，禁止复制与传播"
+    - "§b{brand}"

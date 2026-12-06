@@ -1,0 +1,79 @@
+images:
+  potatomapart:home:
+    file: potatomapart:gui/home.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:own:
+    file: potatomapart:gui/own.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:own_empty:
+    file: potatomapart:gui/own_empty.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:authors:
+    file: potatomapart:gui/authors.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:authors_empty:
+    file: potatomapart:gui/authors_empty.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:shared:
+    file: potatomapart:gui/shared.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:shared_empty:
+    file: potatomapart:gui/shared_empty.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:trusted:
+    file: potatomapart:gui/trusted.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:trusted_empty:
+    file: potatomapart:gui/trusted_empty.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:detail_owner:
+    file: potatomapart:gui/detail_owner.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:detail_shared:
+    file: potatomapart:gui/detail_shared.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:instructions:
+    file: potatomapart:gui/instructions.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''
+  potatomapart:trust_confirm:
+    file: potatomapart:gui/trust_confirm.png
+    height: 256
+    ascent: 23
+    font: potatomapart:gui
+    char: ''

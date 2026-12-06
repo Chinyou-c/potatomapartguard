@@ -1,0 +1,18 @@
+name: PotatoMapArtGuard
+version: '1.0.14'
+main: world.potato.mapartguard.PotatoMapArtGuard
+api-version: '26.3'
+folia-supported: true
+softdepend: [CraftEngine, TrMenu]
+commands:
+  pmag:
+    description: 地图画保护
+    aliases: [potatomapartguard]
+    usage: /pmag help
+permissions:
+  potatomapartguard.use:
+    default: true
+  potatomapartguard.admin:
+    default: op
+  potatomapartguard.bypass:
+    default: op
